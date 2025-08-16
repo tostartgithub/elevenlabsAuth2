@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ElevenLabs Token Extractor",
+  "version": "1.0",
+  "description": "Extracts ElevenLabs Bearer tokens from is-admin endpoint and sends them to backend",
+  "permissions": ["webRequest", "storage", "alarms", "tabs"],
+  "host_permissions": [
+    "https://api.us.elevenlabs.io/*",
+    "https://elevenlabs.io/*",
+    "https://movieflow.api.huiying.video/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16_vibrant.png",
+      "48": "images/icon48_vibrant.png",
+      "128": "images/icon128_vibrant.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon16_vibrant.png",
+    "48": "images/icon48_vibrant.png",
+    "128": "images/icon128_vibrant.png"
+  }
+} 

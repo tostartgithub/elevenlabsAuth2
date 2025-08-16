@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ElevenLabs Token Extractor</title>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, rgba(255, 95, 109, 0.05), rgba(106, 130, 251, 0.05));
+    }
+    h2 {
+      background: linear-gradient(to right, #FF5F6D, #6A82FB);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 0;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      border-left: 4px solid #28a745;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border-left: 4px solid #dc3545;
+    }
+    .info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border-left: 4px solid #17a2b8;
+    }
+    .status-info {
+      padding: 10px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    button {
+      padding: 10px 12px;
+      background: linear-gradient(to right, #FF5F6D, #6A82FB);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(106, 130, 251, 0.3);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(106, 130, 251, 0.4);
+    }
+    .hidden {
+      display: none;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .toggle {
+      color: #6A82FB;
+      cursor: pointer;
+      margin-top: 10px;
+      user-select: none;
+      font-size: 0.9em;
+      font-weight: bold;
+      transition: color 0.2s ease;
+    }
+    .toggle:hover {
+      color: #FF5F6D;
+    }
+    .advanced-section {
+      border-top: 1px solid #eee;
+      margin-top: 10px;
+      padding-top: 10px;
+      display: none;
+    }
+    .instructions {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 0.9em;
+      display: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .instructions h4 {
+      margin-top: 0;
+      color: #FF5F6D;
+    }
+    .target-info {
+      font-size: 0.9em;
+      background-color: #fff8e1;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 4px solid #ffb300;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    a {
+      color: #6A82FB;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: #FF5F6D;
+    }
+    .token-expiration {
+      font-size: 0.9em;
+      padding: 8px;
+      border-radius: 6px;
+      margin: 5px 0;
+    }
+    .token-valid {
+      background-color: #d4edda;
+      color: #155724;
+      border-left: 3px solid #28a745;
+    }
+    .token-warning {
+      background-color: #fff3cd;
+      color: #856404;
+      border-left: 3px solid #ffc107;
+    }
+    .token-expired {
+      background-color: #f8d7da;
+      color: #721c24;
+      border-left: 3px solid #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>ElevenLabs Token Extractor</h2>
+    
+    <div class="target-info">
+      <strong>Target Endpoint:</strong> https://api.us.elevenlabs.io/v1/workspace/is-admin<br>
+      <strong>🤖 全自动模式:</strong> 智能检测令牌过期并自动刷新<br>
+      <strong>🧠 智能比对:</strong> 只在令牌变化时提交，减少服务器压力
+    </div>
+    
+    <div id="status" class="status info">
+      Waiting for token...
+    </div>
+    
+    <div class="status-info">
+      <p><strong>Last token detected:</strong> <span id="lastDetected">Never</span></p>
+      <p><strong>Last submission:</strong> <span id="lastSubmitted">Never</span></p>
+    </div>
+    
+    <button id="forceSubmit">Force Submit Token Now</button>
+    
+    <div class="toggle" id="advancedToggle">+ Show Advanced Options</div>
+    <div class="advanced-section" id="advancedSection">
+      <h4>Manually Enter Bearer Token:</h4>
+      <p>If the extension isn't detecting your token, you can paste it here:</p>
+      <input type="text" id="tokenInput" placeholder="Paste your Bearer token here (starts with 'eyJ')" />
+      <button id="saveToken">Save & Submit Token</button>
+    </div>
+    
+    <div class="toggle" id="showInstructions">+ Show Instructions</div>
+    <div class="instructions" id="instructions">
+      <h4>How to Use This Extension</h4>
+      <p>To capture your ElevenLabs Bearer token:</p>
+      <ol>
+        <li>Login to <a href="https://elevenlabs.io" target="_blank">ElevenLabs</a></li>
+        <li>The extension will automatically capture tokens from the is-admin endpoint</li>
+        <li>Once detected, the token will be automatically submitted to the backend</li>
+      </ol>
+      <p>If the extension isn't detecting your token automatically:</p>
+      <ol>
+        <li>Go to ElevenLabs and login</li>
+        <li>Open Developer Tools (F12 or Right-click > Inspect)</li>
+        <li>Go to Network tab</li>
+        <li>Look for requests to api.us.elevenlabs.io/v1/workspace/is-admin</li>
+        <li>Find the "Authorization" header in the request headers</li>
+        <li>Copy the Bearer token (starts with "eyJ")</li>
+        <li>Paste it in the Advanced Options section above</li>
+      </ol>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html> 

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>绚丽多彩图标预览</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      line-height: 1.6;
+      background: linear-gradient(to right, #f8f9fa, #ffffff);
+    }
+    h1, h2 {
+      color: #333;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #FF5757, #FFBD59, #FFFF6E, #70FF8F, #5CE1FF, #CB6DFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.5em;
+    }
+    h2 {
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+    .icons-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .icon-set {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      background-color: white;
+      width: 280px;
+    }
+    .icon-type {
+      font-weight: bold;
+      color: #555;
+      font-size: 1.2em;
+    }
+    .icon-preview {
+      border: 1px solid #eee;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 150px;
+      height: 150px;
+      margin-bottom: 10px;
+    }
+    .icon-preview img {
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+    }
+    .icon-sizes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .icon-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .icon-size {
+      width: 60px;
+      text-align: right;
+      font-family: monospace;
+      color: #666;
+    }
+    .icon-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #f8f9fa;
+      padding: 5px 10px;
+      border-radius: 5px;
+      flex-grow: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>绚丽多彩图标预览</h1>
+  
+  <h2>彩虹渐变图标</h2>
+  <div class="icons-container">
+    <div class="icon-set">
+      <div class="icon-type">SVG 彩虹图标</div>
+      <div class="icon-preview">
+        <img src="images/icon128_vibrant.svg" width="128" height="128">
+      </div>
+      <div class="icon-sizes">
+        <div class="icon-row">
+          <div class="icon-size">16×16:</div>
+          <div class="icon-display">
+            <img src="images/icon16_vibrant.svg" width="16" height="16" style="transform: scale(2);">
+          </div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-size">48×48:</div>
+          <div class="icon-display">
+            <img src="images/icon48_vibrant.svg" width="48" height="48">
+          </div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-size">128×128:</div>
+          <div class="icon-display">
+            <img src="images/icon128_vibrant.svg" width="128" height="128">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="icon-set">
+      <div class="icon-type">PNG 彩虹图标</div>
+      <div class="icon-preview">
+        <img src="images/icon128_vibrant.png" width="128" height="128">
+      </div>
+      <div class="icon-sizes">
+        <div class="icon-row">
+          <div class="icon-size">16×16:</div>
+          <div class="icon-display">
+            <img src="images/icon16_vibrant.png" width="16" height="16" style="transform: scale(2);">
+          </div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-size">48×48:</div>
+          <div class="icon-display">
+            <img src="images/icon48_vibrant.png" width="48" height="48">
+          </div>
+        </div>
+        <div class="icon-row">
+          <div class="icon-size">128×128:</div>
+          <div class="icon-display">
+            <img src="images/icon128_vibrant.png" width="128" height="128">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <p style="text-align: center; margin-top: 40px;">
+    这些绚丽多彩的彩虹图标已经成功生成！您可以在Chrome扩展中使用它们。
+  </p>
+</body>
+</html> 
